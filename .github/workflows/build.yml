@@ -51,14 +51,14 @@ jobs:
         with:
           miniforge-version: latest
           environment-file: environment.yml
-          activate-environment: base
-          auto-activate-base: true
+          activate-environment: nutr630
+          auto-activate-base: false
       
       - name: Build HTML site
         shell: bash -l {0}
         run: |
           # setup-miniconda initialises conda for login shells and has
-          # already installed environment.yml into the active base env.
+          # already created and activated the nutr630 env from environment.yml.
           conda info --envs
           pandoc --version | head -1
           # Builds every chapter (pandoc + tufte_filter.py + template),
