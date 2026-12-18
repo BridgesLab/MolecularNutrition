@@ -149,7 +149,7 @@ At a post-translational level, GDH is also under the control of mTORC1 signaling
 
 \subsection{The Urea Cycle}
 
-The final nitrogen products of Glutamate Dehydrogenase, Glutaminase, Asparaginase and the Glycine Cleavage System\sidenote{Which ends the catabolism of Serine and Glycine.  In humans Threonine is mostly broken down by threonine (serine) dehydratase to $\alpha$-ketobutyrate and ammonia, then to Succinyl-CoA; the threonine dehydrogenase route to glycine found in many other mammals is a pseudogene in humans.} is ammonia.  Ammonia is very toxic to cells and organs, the accumulation of which is a condition known as hyperammonia.  As such, ammonia needs to be efficiently converted to the less damaging, and more easily excreted molecule Urea.  The urea cycle begins in the mitochondria, typically in the liver via the synthesis of free ammonia and bicarbonate to form a molecule called Carbamoyl Phosphate, catalyzed by Carbamoyl Phosphate Synthetase 1 (CPS1)\nomenclature{CPS1}{Carbamoyl Phosphate Synthetase 1}, the first committed step of this cycle.  Somewhat similarly to the TCA cycle, CPS is attached to Ornithine\index{Metabolites!Ornithine}, which goes through several conversion steps, releasing Urea\index{Metabolites!Urea} and regenerating Ornithine.  This step, diagramed in Reaction \ref{eq:CPS1}, is the key regulator of the Urea cycle.
+The final nitrogen products of Glutamate Dehydrogenase, Glutaminase, Asparaginase and the Glycine Cleavage System\sidenote{Which ends the catabolism of Serine and Glycine.  Threonine has two routes: threonine dehydrogenase makes Glycine and Acetyl-CoA, and threonine (serine) dehydratase makes $\alpha$-ketobutyrate and ammonia, then Succinyl-CoA.  This is why Threonine is both glucogenic and ketogenic.} is ammonia.  Ammonia is very toxic to cells and organs, the accumulation of which is a condition known as hyperammonia.  As such, ammonia needs to be efficiently converted to the less damaging, and more easily excreted molecule Urea.  The urea cycle begins in the mitochondria, typically in the liver via the synthesis of free ammonia and bicarbonate to form a molecule called Carbamoyl Phosphate, catalyzed by Carbamoyl Phosphate Synthetase 1 (CPS1)\nomenclature{CPS1}{Carbamoyl Phosphate Synthetase 1}, the first committed step of this cycle.  Somewhat similarly to the TCA cycle, CPS is attached to Ornithine\index{Metabolites!Ornithine}, which goes through several conversion steps, releasing Urea\index{Metabolites!Urea} and regenerating Ornithine.  This step, diagramed in Reaction \ref{eq:CPS1}, is the key regulator of the Urea cycle.
 
 \begin{equation}\label{eq:CPS1}
  NH_4^+ + HCO_3^- + 2 ATP \rightarrow  Carbamoyl\ Phosphate
@@ -181,7 +181,7 @@ These reactions are all fairly similar in that they take an $\alpha$-ketoacid an
 
 We have focused on the amino groups of the amino acids and how they often end up in the Urea cycle, but what about the rest of the amino acid carbon skeleton?  Generally, in steps that are thought to be in near-equillibrium, the carbon skeletons are catabolized into molecules you are probably already familiar with.  These endpoints are summarized in Table \ref{tab:carbon-skeletons}
 
-\newthought{The ketogenic amino acids, Lysine and Leucine, are converted into Acetyl-CoA}, while the partially ketogenic amino acids\sidenote{Phenylalanine, Isoleucine, Tryptophan and Tyrosine} are broken down into both Acetyl-CoA and another potentially glucogenic molecule.  This is an important difference because it means that the products of Leucine and Lysine catabolism \emph{can not} enter gluconeogenesis.  That is because Acetyl-CoA cannot become glucose.  Rather it can be catabolized in the TCA cycle, enter \textit{de novo} lipogenesis, or be released as a ketone body.
+\newthought{The ketogenic amino acids, Lysine and Leucine, are converted into Acetyl-CoA}, while the partially ketogenic amino acids\sidenote{Phenylalanine, Isoleucine, Threonine, Tryptophan and Tyrosine} are broken down into both Acetyl-CoA and another potentially glucogenic molecule.  This is an important difference because it means that the products of Leucine and Lysine catabolism \emph{can not} enter gluconeogenesis.  That is because Acetyl-CoA cannot become glucose.  Rather it can be catabolized in the TCA cycle, enter \textit{de novo} lipogenesis, or be released as a ketone body.
 
 \begin{table}[]
 \centering
@@ -193,7 +193,8 @@ Leucine, Lysine                                    & Acetyl-CoA\index{Metabolite
 Tyrosine and\\ Phenylalanine                         & Acetyl-CoA and\\ Fumarate     & Partially Ketogenic   \\ \hline
 Isoleucine                                         & Acetyl-CoA, Succinyl-CoA & Partially Ketogenic   \\ \hline
 Tryptophan                           & Acetyl-CoA, Pyruvate     & Partially Ketogenic   \\ \hline
-Threonine                            & Succinyl-CoA (in humans)     & Glucogenic   \\ \hline
+Threonine                            & Acetyl-CoA (via Glycine),     & Partially Ketogenic   \\
+                                     & Succinyl-CoA                  &                       \\ \hline
 Asparagine and\\ Aspartate                           & Oxaloacetate                & via AST               \\ \hline
 Arginine, Proline,\\ Histidine,\\ Glutamine, Glutamate & $\alpha$ Ketoglutarate      & via GDH               \\ \hline
 Methionine                                         & Succinyl-CoA                &                       \\ \hline
