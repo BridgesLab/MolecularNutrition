@@ -3,16 +3,16 @@
   "title": "Principles of Nutritional Science",
   "institution": "University of Michigan",
   "license": "CC BY 4.0",
-  "generated": "2026-12-18",
+  "generated": "2026-12-19",
   "count": 23,
   "chapters": [
     {
       "slug": "protein-oxidation",
       "title": "Protein and Amino Acid Catabolism",
-      "last_commit": "2026-12-18",
-      "lines": 219,
-      "words": 2659,
-      "commits": 10
+      "last_commit": "2026-12-19",
+      "lines": 218,
+      "words": 2658,
+      "commits": 11
     },
     {
       "slug": "proteins-amino-acids-synthesis",
