@@ -65,7 +65,10 @@ jobs:
         pushed=false
         for i in 1 2 3 4 5; do
           git fetch origin main
-          git reset --soft origin/main               # move HEAD to latest remote, keep the new PDF in the working tree
+          # Move HEAD and the index to the latest remote, keeping the new PDF in the
+          # working tree. Not --soft: that keeps the old index, so the commit below
+          # would revert anything pushed to main while the book was compiling.
+          git reset origin/main
           git add "Principles of Nutrition Science.pdf"
           if git diff --cached --quiet; then
             echo "PDF matches remote; nothing to commit."
