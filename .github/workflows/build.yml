@@ -9,6 +9,12 @@ on:
       - 'tex/figures/**'
       - 'html/**'
       - 'scripts/**'
+  # compile-book.yml commits the new book PDF with [skip ci], so rebuild once it
+  # finishes; otherwise the site's book download stays one version behind.
+  workflow_run:
+    workflows: ["Compile LaTeX Book"]
+    types: [completed]
+    branches: [main]
   workflow_dispatch:
 
 permissions:
@@ -22,11 +28,15 @@ concurrency:
 
 jobs:
   build:
+    # After a failed book build there is no new PDF to publish.
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4
         with:
+          # After a book build, take the tip of main so the new PDF commit is included.
+          ref: ${{ github.event_name == 'workflow_run' && 'main' || '' }}
           fetch-depth: 0   # full history so per-chapter "Updated" dates resolve
 
       - name: Check for Tufte macro bridge in all .tex files

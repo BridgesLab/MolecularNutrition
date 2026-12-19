@@ -86,7 +86,7 @@ pandoc tex/<file>.tex \
   -o output/<file>.html
 ```
 
-The `-V htmlversion` flag activates conditional macro definitions inside each `.tex` file (see Tufte Macro Bridge below). The conda environment (`environment.yml`) provides pandoc and panflute. CSS lives in `html/tufte.css` and `html/custom.css`. The CI workflow (`build.yml`) deploys to GitHub Pages on push to `main`.
+The `-V htmlversion` flag activates conditional macro definitions inside each `.tex` file (see Tufte Macro Bridge below). The conda environment (`environment.yml`) provides pandoc and panflute. CSS lives in `html/tufte.css` and `html/custom.css`. The CI workflow (`build.yml`) deploys to GitHub Pages on push to `main`, and again after each successful `compile-book.yml` run so the site serves the newly committed book PDF.
 
 ## Tufte Macro Bridge
 
