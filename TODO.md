@@ -68,6 +68,37 @@ _Last audit: 2026-05-06 against `tex/*.tex` (23 chapters, 53 `\includegraphics`,
   - **Reason:** Learning Objective 4 is "Understand the roles of digestive secretions from accessory organs," and Reflection Questions 2 and 4 ask students to explain the consequences of pancreatic malfunction and to name one role for each accessory organ acting on the small intestine. But **no pancreatic enzyme is named anywhere in the course** — not in the chapter (§Small Intestine says only "pancreatic juice contains digestive enzymes"), not in the lecture deck (slide 10's figure says "increases enzyme flow"), and not in videos 9 or 10. Students are assessed on an organ whose products they have no vocabulary for. The same paragraph asks a `\sidenote` check-in — "where are these enzymes coming from again?" — that the text has not equipped them to answer.
   - Action: in §Small Intestine, name pancreatic α-amylase, trypsin(ogen)/chymotrypsin(ogen), pancreatic lipase + colipase, and the nucleases; note zymogen activation via enterokinase as the mechanism protecting the pancreas from autodigestion. Optionally distinguish exocrine (acinar) from endocrine (islet) pancreas, which pays off later in the endocrine and T2DM chapters. Consider a short `\section{Accessory Organs}` consolidating salivary glands, pancreas, liver and gallbladder, currently scattered across §Digestive Tract Organs, §Oral Cavity and §Small Intestine.
 
+## Scientific accuracy
+
+Errors noticed on 2026-12-20 while correcting the lipid and protein chapters. Except where noted, these come from a read-through rather than a cited source, so check each against a reference before editing. Not yet mirrored to Notion.
+
+- [ ] **SCI-01 — Correct where fatty acid synthesis happens in `lipid-synthesis`** _(High)_
+  - §Fatty Acid Synthesis from Glucose and Ketogenic Amino Acids (line 169) says fatty acid biosynthesis occurs in the endoplasmic reticulum. *De novo* synthesis by ACC and fatty acid synthase is cytosolic; elongation and desaturation are in the ER.
+  - Action: reword the opening sentence. The citrate shuttle argument that follows still works, because the cytosol is also separated from mitochondrial acetyl-CoA.
+
+- [ ] **SCI-02 — Separate the two HMG-CoA pools in `lipid-synthesis`** _(High)_
+  - §Cholesterol Synthesis (line 240) treats HMG-CoA as a single branch point between ketone bodies and cholesterol. Ketogenesis uses mitochondrial HMG-CoA (HMGCS2, HMG-CoA lyase); cholesterol synthesis uses cytosolic HMG-CoA (HMGCS1, HMGCR).
+  - Action: add the compartments to the two-fates list, check the paragraph on reversible steps (line 252), and revise Reflection Question 3, which is built on a shared pool.
+
+- [ ] **SCI-03 — Rename the "Isomerization" step of β-oxidation in `lipid-catabolism`** _(Medium)_
+  - §Lipid Oxidation in the Mitochondria (line 136) calls the NADH-generating step an isomerization. It is two steps: hydration of the double bond, then oxidation of the resulting hydroxyl to a ketone. Only the second makes NADH.
+
+- [ ] **SCI-04 — Check the claim that lactase declines without milk intake in `carb-digestion`** _(Medium)_
+  - §Lactase Non-persistence (line 202) says lactase-persistent people who avoid milk steadily lose lactase, citing Gerbault 2011. Lactase expression is not thought to be induced by dietary lactose; symptoms on reintroduction are more likely from changes in the colonic microbiome.
+  - Action: re-read Gerbault 2011 for what was intended, then correct or re-cite.
+
+- [ ] **SCI-05 — Correct the cause of increased gluconeogenesis in `carb-digestion`** _(Medium)_
+  - §Insulin Resistance and Diabetes (line 167) says the pancreas stimulates gluconeogenesis because it "thinks the cells are deprived of glucose". The main cause is hepatic insulin resistance: insulin no longer suppresses glucose production, with glucagon contributing.
+
+- [ ] **SCI-06 — Remove ABCG5/8 from the SREBP2 figure** _(Medium)_
+  - `tex/figures/srebp2-intestine` (`.ai`, `.pdf`, `.png`) lists ABCG5/8 as an SREBP2 target. The text and caption of `lipid-digestion` were corrected on 2026-12-20 to say LXR induces it ([Repa 2002](https://doi.org/10.1074/jbc.M109927200)), but the artwork still needs an Illustrator edit. Check any slides that reuse it.
+
+- [ ] **SCI-07 — Check the ATP yield given for alanine in `lipids-introduction`** _(Low)_
+  - Line 121 gives 8.5 ATP equivalents per alanine, which is 12.5 from pyruvate minus a full 4 ATP for urea. One urea carries two nitrogens, so the cost per alanine may be 2 ATP (10.5 net), before counting NADH from glutamate dehydrogenase. Make it agree with `protein-oxidation` and `gluconeogenesis`.
+
+- [ ] **SCI-08 — Remove doubled words** _(Low)_
+  - `endocrine-handout` line 147 ("the the"), `gluconeogenesis` line 201 ("that that"), `glycolysis` line 70 ("of of"), `lipid-catabolism` line 75 ("how how").
+
 ## Accessibility
 
 - [ ] **ACC-01 — Add `\alttext` to 48 figures across 17 chapters** _(High · [#12](https://github.com/BridgesLab/MolecularNutrition/issues/12))_
