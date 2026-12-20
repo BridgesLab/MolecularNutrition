@@ -3,9 +3,49 @@
   "title": "Principles of Nutritional Science",
   "institution": "University of Michigan",
   "license": "CC BY 4.0",
-  "generated": "2026-12-19",
+  "generated": "2026-12-20",
   "count": 23,
   "chapters": [
+    {
+      "slug": "lipid-catabolism",
+      "title": "Regulation of Lipid Catabolism",
+      "last_commit": "2026-12-20",
+      "lines": 231,
+      "words": 3099,
+      "commits": 12
+    },
+    {
+      "slug": "lipid-digestion",
+      "title": "Lipid Digestion and Absorption",
+      "last_commit": "2026-12-20",
+      "lines": 165,
+      "words": 2495,
+      "commits": 13
+    },
+    {
+      "slug": "lipids-introduction",
+      "title": "Introduction to Lipids",
+      "last_commit": "2026-12-20",
+      "lines": 223,
+      "words": 2801,
+      "commits": 15
+    },
+    {
+      "slug": "nitrogen-compounds",
+      "title": "Nitrogen Containing Compounds",
+      "last_commit": "2026-12-20",
+      "lines": 212,
+      "words": 3836,
+      "commits": 14
+    },
+    {
+      "slug": "protein-digestion",
+      "title": "Protein Digestion and Absorption",
+      "last_commit": "2026-12-20",
+      "lines": 180,
+      "words": 760,
+      "commits": 10
+    },
     {
       "slug": "protein-oxidation",
       "title": "Protein and Amino Acid Catabolism",
@@ -45,22 +85,6 @@
       "lines": 181,
       "words": 1862,
       "commits": 11
-    },
-    {
-      "slug": "lipid-catabolism",
-      "title": "Regulation of Lipid Catabolism",
-      "last_commit": "2026-10-27",
-      "lines": 227,
-      "words": 2955,
-      "commits": 11
-    },
-    {
-      "slug": "lipids-introduction",
-      "title": "Introduction to Lipids",
-      "last_commit": "2026-10-27",
-      "lines": 223,
-      "words": 2800,
-      "commits": 14
     },
     {
       "slug": "tca-cycle",
@@ -135,28 +159,12 @@
       "commits": 14
     },
     {
-      "slug": "lipid-digestion",
-      "title": "Lipid Digestion and Absorption",
-      "last_commit": "2026-07-17",
-      "lines": 165,
-      "words": 2423,
-      "commits": 12
-    },
-    {
       "slug": "metabolic-control-systems",
       "title": "Metabolic Control Systems",
       "last_commit": "2026-07-17",
       "lines": 283,
       "words": 3128,
       "commits": 20
-    },
-    {
-      "slug": "nitrogen-compounds",
-      "title": "Nitrogen Containing Compounds",
-      "last_commit": "2026-07-17",
-      "lines": 212,
-      "words": 3791,
-      "commits": 13
     },
     {
       "slug": "pentose-phosphate-pathway",
@@ -173,14 +181,6 @@
       "lines": 303,
       "words": 4091,
       "commits": 17
-    },
-    {
-      "slug": "protein-digestion",
-      "title": "Protein Digestion and Absorption",
-      "last_commit": "2026-04-19",
-      "lines": 180,
-      "words": 760,
-      "commits": 9
     },
     {
       "slug": "glycogen-metabolism",
