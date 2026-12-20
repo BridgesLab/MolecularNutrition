@@ -103,6 +103,7 @@ Errors noticed on 2026-12-20 while correcting the lipid and protein chapters. Ex
 
 - [ ] **ACC-01 — Add `\alttext` to 48 figures across 17 chapters** _(High · [#12](https://github.com/BridgesLab/MolecularNutrition/issues/12))_
   - Of 53 `\includegraphics` calls in `tex/*.tex`, only 5 have alt text (all in `microbiome`). `\alttext` is now defined in the master preamble — chapters just need to call it.
+  - **2026-12-20:** 47 figures, 0 with alt text (the microbiome placeholders were removed). Works on the website since ACC-05; put `\alttext{...}` anywhere inside the `figure` or `marginfigure` environment. The PDF ignores it.
   - Per-chapter figure counts (figs / alt-text):
     - `gluconeogenesis` 9/0 — start here
     - `metabolic-control-systems` 6/0
@@ -136,6 +137,15 @@ Errors noticed on 2026-12-20 while correcting the lipid and protein chapters. Ex
   - Counts (`\nomenclature` / `\index`): `energy-balance` 7/7, `protein-digestion` 2/11, `proteins-amino-acids-overview` 4/7. For comparison, `pentose-phosphate-pathway` (similar length) is 6/28; `lipid-transport` is 18/50.
   - Suggested abbreviations: RMR, TEF, PAL, NEAT, PYY (`energy-balance`); CCK, ZG, PepT1, NHE3 (`protein-digestion`); BCAA, EAA, NEAA, AA, pI (`proteins-amino-acids-overview`).
   - [Notion](https://www.notion.so/358711ec4bd98159bda7d5cf87e0ff61)
+
+- [x] **ACC-05 — Fix `\alttext` so it reaches the HTML from inside figures** _(High · blocks ACC-01 · [#12](https://github.com/BridgesLab/MolecularNutrition/issues/12))_
+  - Found 2026-12-20: pandoc expands `\alttext{...}` to `@@alttext:...@@` before the filter runs, but the filter only searched for the literal `\alttext{`, so alt text inside figures was dropped. For `figure` environments it could also have been carried over to the next image.
+  - **Done 2026-12-20** in `scripts/tufte_filter.py`: alt text is now resolved within each figure. Tested with pandoc 3.7 by giving all 47 figures a unique `\alttext`: every one landed on the right image, whether written before the image, after it, or after the caption. LaTeX in alt text (`$\beta$`, `\%`, `\textit{}`) is turned into plain text.
+  - PDFs will not carry alt text: the LaTeX Project lists `tufte-handout` and `tufte-book` as [not supported for tagging](https://latex3.github.io/tagging-project/tagging-status/).
+
+- [x] **ACC-06 — Remove stray text from margin tables in the HTML** _(Low)_
+  - Found 2026-12-20: margin tables showed leftover column codes ("ll@"), LaTeX comments, `\multicolumn` arguments, and the text of `\index`/`\nomenclature` entries (e.g. "TPPTPPThiamine Pyrophosphate…").
+  - **Done 2026-12-20** in `scripts/tufte_filter.py`. A full-site comparison showed only removals of that leaked text, in 8 chapters, with no other changes.
 
 ## Notes confirmed clean
 

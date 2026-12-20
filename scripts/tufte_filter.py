@@ -60,6 +60,20 @@ def caption_latex_to_html(text):
     """Convert LaTeX caption text to basic HTML suitable for <figcaption>."""
     if not text:
         return ''
+    # Index, abbreviation and label commands print nothing: drop them with their
+    # arguments, which may nest braces (\nomenclature{H$_2$O}{Water})
+    for cmd, nargs in (('\\index', 1), ('\\nomenclature', 2), ('\\label', 1)):
+        while cmd + '{' in text:
+            start = text.find(cmd + '{')
+            end = start + len(cmd)
+            for _ in range(nargs):
+                arg = extract_braced_content(text[end:], '')
+                if arg is None or not text[end:].startswith('{'):
+                    break
+                end += len(arg) + 2
+            text = text[:start] + text[end:]
+    # \multicolumn{n}{spec}{text} → text
+    text = re.sub(r'\\multicolumn\{\d+\}\{[^}]*\}', '', text)
     # Citations → [key]
     text = re.sub(r'\\cite[tp]?\*?\{([^}]+)\}', r'[\1]', text)
     # Inline math $...$ → \(...\) for MathJax
@@ -80,6 +94,93 @@ def caption_latex_to_html(text):
     # normalise whitespace
     text = re.sub(r'\s+', ' ', text).strip()
     return text
+
+
+# ---------------------------------------------------------------------------
+# Alt text (SC 1.1.1)
+# ---------------------------------------------------------------------------
+#
+# Pandoc expands \alttext{...} to @@alttext:...@@ before this filter runs, so
+# every handler below looks for the token, not the original command. Each
+# figure's alt text is resolved inside that figure, so a description can never
+# end up on a neighbouring image.
+
+ALTTEXT_RE = re.compile(r'@@alttext:(.*?)@@', re.DOTALL)
+
+# LaTeX symbols whose names are not also HTML entity names (\beta, \Delta, ...
+# are looked up as entities).
+_ALT_SYMBOLS = {
+    'rightarrow': '→', 'to': '→', 'leftarrow': '←', 'leftrightarrow': '↔',
+    'uparrow': '↑', 'downarrow': '↓', 'geq': '≥', 'leq': '≤', 'approx': '≈',
+    'pm': '±', 'cdot': '·', 'infty': '∞', 'textbackslash': '\\',
+}
+
+
+def alt_plain_text(text):
+    r"""Reduce LaTeX in alt text to plain text, since alt="" cannot hold markup."""
+    # Sub/superscripts inside math: H_2O, Na^{+}
+    text = re.sub(r'\$([^$]*)\$', lambda m: re.sub(r'(?<!\\)[_^]', '', m.group(1)), text)
+    # \cmd{arg} → arg, innermost first so nesting works
+    previous = None
+    while previous != text:
+        previous = text
+        text = re.sub(r'\\[a-zA-Z]+\*?\{([^{}]*)\}', r'\1', text)
+
+    def symbol(m):
+        name = m.group(1)
+        if name in _ALT_SYMBOLS:
+            return _ALT_SYMBOLS[name]
+        char = html_module.unescape(f'&{name};')
+        return char if not char.startswith('&') else ''
+
+    text = re.sub(r'\\([a-zA-Z]+)', symbol, text)
+    text = re.sub(r'\\([%&#$_{}])', r'\1', text)
+    text = text.replace('~', ' ').replace('{', '').replace('}', '')
+    return re.sub(r'\s+', ' ', text).strip()
+
+
+def alt_from_token(text, preserved_elems):
+    """Plain alt text from token content that may hold __ELEM_n__ placeholders."""
+    def restore(m):
+        el = preserved_elems.get(m.group(0))
+        if el is None:
+            return ''
+        return f'${el.text}$' if isinstance(el, pf.Math) else pf.stringify(el)
+    return alt_plain_text(re.sub(r'__ELEM_\d+__', restore, text))
+
+
+def apply_figure_alt(fig, doc):
+    r"""Move \alttext{} found anywhere in a pandoc Figure onto its image.
+
+    \begin{figure} arrives as a Figure element whose body holds the image and
+    the @@alttext:...@@ token, in either order and possibly in separate blocks.
+    Runs before the main pass, which would otherwise strip the token first.
+    """
+    images, alts = [], []
+
+    def visit(el, _doc):
+        if isinstance(el, pf.Image):
+            images.append(el)
+        elif isinstance(el, (pf.Para, pf.Plain)):
+            parts, preserved = [], {}
+            for item in el.content:
+                text, kept = extract_text_from_elem(item)
+                parts.append(text)
+                if kept is not None:
+                    preserved[f'__ELEM_{id(item)}__'] = kept
+            full_text = ''.join(parts)
+            found = ALTTEXT_RE.findall(full_text)
+            if not found:
+                return None
+            alts.extend(alt_from_token(a, preserved) for a in found)
+            rest = ALTTEXT_RE.sub('', full_text).strip()
+            # Plain, not Para: matches how pandoc emits a lone figure image
+            return pf.Plain(*process_text_with_preserved_elems(rest, preserved)) if rest else []
+        return None
+
+    fig.walk(visit, doc)
+    if images and alts:
+        images[0].content = [pf.Str(alts[0])]
 
 
 # ---------------------------------------------------------------------------
@@ -118,13 +219,17 @@ def replace_macros_in_para(elem, doc):
     if '@@' not in full_text:
         return None
 
-    # Extract @@alttext:...@@ tokens: store pending alt text and remove from text.
-    # \alttext{} is typically on the line immediately before \includegraphics{},
-    # so both end up in the same paragraph and the image is in preserved_elems.
-    alttext_pattern = r'@@alttext:(.*?)@@'
-    for m in re.finditer(alttext_pattern, full_text):
-        doc._pending_alt = m.group(1).strip()
-    full_text = re.sub(alttext_pattern, '', full_text)
+    # \alttext{} outside a figure environment (apply_figure_alt handles those).
+    # Put it on the image in the same paragraph; if there is none, hold it for
+    # the next image.
+    images = [e for e in preserved_elems.values() if isinstance(e, pf.Image)]
+    for m in ALTTEXT_RE.finditer(full_text):
+        alt = alt_from_token(m.group(1), preserved_elems)
+        if images:
+            images.pop(0).content = [pf.Str(alt)]
+        else:
+            doc._pending_alt = alt
+    full_text = ALTTEXT_RE.sub('', full_text)
 
     # If nothing remains after stripping alttext, suppress the paragraph entirely
     if not full_text.strip() and not re.search(r'__ELEM_\d+__', full_text):
@@ -385,7 +490,8 @@ def handle_margintable(text):
     m = re.match(r'\\begin\{margintable\}(.*?)\\end\{margintable\}', text, re.DOTALL)
     if not m:
         return None
-    content = m.group(1)
+    # Drop LaTeX comments, which pandoc keeps inside raw blocks
+    content = re.sub(r'(?<!\\)%.*', '', m.group(1))
 
     label_m = re.search(r'\\label\{([^}]+)\}', content)
     id_attr = f' id="{html_module.escape(label_m.group(1))}"' if label_m else ''
@@ -393,11 +499,15 @@ def handle_margintable(text):
     caption_latex = extract_braced_content(content, '\\caption')
     caption_html = caption_latex_to_html(caption_latex) if caption_latex else ''
 
-    tab_m = re.search(r'\\begin\{tabular\}(?:\{[^}]*\})?(.*?)\\end\{tabular\}',
-                      content, re.DOTALL)
+    tab_m = re.search(r'\\begin\{tabular\}(.*?)\\end\{tabular\}', content, re.DOTALL)
     if not tab_m:
         return None
-    rows_html = latex_tabular_to_html(tab_m.group(1))
+    body = tab_m.group(1)
+    # Drop the column spec, which can contain braces of its own: {@{}ll@{}}
+    col_spec = extract_braced_content(content, '\\begin{tabular}')
+    if col_spec is not None:
+        body = body[len(col_spec) + 2:]
+    rows_html = latex_tabular_to_html(body)
 
     cap = f'<figcaption>{caption_html}</figcaption>' if caption_html else ''
     return pf.RawBlock(
@@ -448,9 +558,10 @@ def handle_raw_block(elem, doc):
     label = label_m.group(1) if label_m else ''
 
     # Alt text: prefer \alttext{} inside the environment, then pending alt
-    alt_m = re.search(r'\\alttext\{([^}]+)\}', content)
-    if alt_m:
-        alt = alt_m.group(1).strip()
+    alt_m = ALTTEXT_RE.search(content)
+    alt_latex = alt_m.group(1) if alt_m else extract_braced_content(content, '\\alttext')
+    if alt_latex:
+        alt = alt_plain_text(alt_latex)
         doc._pending_alt = None
     else:
         alt = getattr(doc, '_pending_alt', '') or ''
@@ -510,8 +621,20 @@ def action(elem, doc):
         return handle_raw_inline(elem, doc)
     return None
 
+def prepare(doc):
+    """Resolve figure alt text before the main pass strips the tokens."""
+    if doc.format not in ['html', 'html5'] or not hasattr(pf, 'Figure'):
+        return  # pandoc < 3 has no Figure element
+
+    def visit(elem, d):
+        if isinstance(elem, pf.Figure):
+            apply_figure_alt(elem, d)
+
+    doc.walk(visit)
+
+
 def main(doc=None):
-    pf.run_filter(action, doc=doc)
+    pf.run_filter(action, prepare=prepare, doc=doc)
 
 if __name__ == "__main__":
     main()

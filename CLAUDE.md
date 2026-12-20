@@ -124,7 +124,7 @@ The HTML website output targets **WCAG 2.1 Level AA** compliance. The following 
 | MathJax 3 (injected by pandoc `--mathjax` flag, not hard-coded) | `tufte_template.html` | 1.1.1 |
 
 ### Still required (per-chapter, manual work)
-- **Alt text on all figures** — `\includegraphics{}` produces `<img>` with no `alt`. Each chapter needs a review pass to add descriptive alt text. This is tracked as a separate GitHub issue. Until a LaTeX convention is established, add alt text as a post-processing step or via a custom LaTeX command.
+- **Alt text on all figures** — add `\alttext{...}` anywhere inside each `figure` or `marginfigure` environment; `tufte_filter.py` puts it on that figure's `<img alt>`. Describe the information conveyed, not the layout. Each chapter still needs a review pass (TODO.md ACC-01). PDFs ignore `\alttext`, because the tufte classes do not support PDF tagging.
 
 ### Rules for future edits
 - **Never use `display:none` to hide sidenote/marginnote content** — use the clip-path pattern already in `custom.css`.
